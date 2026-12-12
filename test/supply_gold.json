@@ -1,0 +1,44 @@
+{
+  "name" : "supply_gold",
+  "jobMode" : "SCRIPT",
+  "description" : "",
+  "role" : "arn:aws:iam::402365885371:role/service-role/AWSGluePowerUser-2",
+  "executionProperty" : {
+    "maxConcurrentRuns" : 1
+  },
+  "command" : {
+    "name" : "glueetl",
+    "scriptLocation" : "s3://aws-glue-assets-402365885371-ap-southeast-2/scripts/supply_gold.py",
+    "pythonVersion" : "3"
+  },
+  "defaultArguments" : {
+    "silver_path" : "s3://p12-supply-chain-lakehouse-mkg/silver/",
+    "--enable-glue-datacatalog" : "",
+    "--job-bookmark-option" : "job-bookmark-disable",
+    "--TempDir" : "s3://aws-glue-assets-402365885371-ap-southeast-2/temporary/",
+    "--enable-metrics" : "",
+    "--spark-event-logs-path" : "s3://aws-glue-assets-402365885371-ap-southeast-2/sparkHistoryLogs/",
+    "--enable-job-insights" : "true",
+    "--enable-observability-metrics" : "true",
+    "--conf" : "spark.eventLog.rolling.enabled=true --conf spark.sql.catalog.glue_catalog.glue.skip-name-validation=true",
+    "temp_dir" : "s3://p12-supply-chain-lakehouse/temp/",
+    "--enable-continuous-cloudwatch-log" : "true",
+    "--scaling-profile" : "disabled",
+    "--job-language" : "python",
+    "gold_path" : "s3://p12-supply-chain-lakehouse-mkg/supply_gold/"
+  },
+  "maxRetries" : 2,
+  "allocatedCapacity" : 10,
+  "timeout" : 5,
+  "maxCapacity" : 10.0,
+  "glueVersion" : "6.0",
+  "numberOfWorkers" : 10,
+  "workerType" : "G.1X",
+  "executionClass" : "STANDARD",
+  "sourceControlDetails" : {
+    "provider" : "GITHUB",
+    "repository" : "Supply-Chain-and-Inventory-Lakehouse",
+    "branch" : "main",
+    "folder" : "test"
+  }
+}
